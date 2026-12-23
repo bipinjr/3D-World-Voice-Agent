@@ -485,3 +485,16 @@ button:focus-visible,.card:focus-visible{outline:2px solid var(--cyan);outline-o
 @keyframes breatheOrb{50%{box-shadow:0 0 30px rgba(56,225,255,.75),0 0 80px rgba(122,92,255,.45),inset 0 -6px 16px rgba(0,0,0,.35)}}
 .talk{transition:box-shadow .3s}
 .nova.speaking{box-shadow:0 0 22px rgba(56,225,255,.25)}
+
+/* tablets and small windows: without the title the header buttons stay on screen,
+   and the chat console sits beside the missions panel instead of on top of it */
+@media (min-width:761px) and (max-width:1100px){
+  .brand h1{display:none}
+  .console{left:calc(50% + 142px);width:min(520px,calc(100vw - 316px))}
+}
+/* phones: earlier desktop rules were overriding these */
+@media (max-width:760px){
+  .missions{width:auto}
+  .console{width:calc(100vw - 20px)}
+  .type,.type input{min-width:0}
+}
